@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="icon" type="image/png" href="/assets/img/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+<link rel="shortcut icon" href="/assets/img/favicon.ico" />
+
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+
+<meta name="apple-mobile-web-app-title" content="Eleva Digital" />
+<link rel="manifest" href="/manifest.json" />
+
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <title>Login Administrativo - Eleva Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-gray-100 font-sans text-gray-900 min-h-screen flex flex-col">
+
+    <div id="toast-container" class="fixed top-5 right-5 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border border-gray-100 relative overflow-hidden">
+            
+            <div id="box-login" class="transition-transform duration-300">
+                <div class="flex justify-center mb-6">
+                    <div class="bg-blue-600 text-white p-3 rounded-xl"><i data-lucide="lock" class="w-8 h-8"></i></div>
+                </div>
+                <h2 class="text-2xl font-bold text-center mb-8">Painel Restrito</h2>
+                <form onsubmit="fazerLogin(event)" class="space-y-4">
+                    <div>
+                        <input type="email" id="login-email" placeholder="E-mail" class="w-full p-4 border rounded-xl outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <div>
+                        <input type="password" id="login-senha" placeholder="Senha" class="w-full p-4 border rounded-xl outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <button type="submit" id="btn-login" class="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 transition-colors flex justify-center items-center h-16 shadow-lg shadow-blue-200">
+                        Acessar Painel
+                    </button>
+                </form>
+                
+                <div class="mt-6 pt-6 border-t border-gray-100 text-center">
+                    <p class="text-sm text-gray-500 mb-3">É membro da equipe?</p>
+                    <button onclick="alternarTelaLogin('cadastro')" class="w-full bg-gray-50 text-gray-700 hover:bg-gray-100 border border-gray-200 py-3 rounded-xl font-bold transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i> Criar conta de Corretor
+                    </button>
+                </div>
+            </div>
+
+            <div id="box-cadastro" class="hidden transition-transform duration-300">
+                <div class="flex justify-center mb-4">
+                    <div class="bg-green-100 text-green-600 p-3 rounded-xl"><i data-lucide="badge-check" class="w-8 h-8"></i></div>
+                </div>
+                <h2 class="text-2xl font-bold text-center mb-2">Novo Corretor</h2>
+                <p class="text-center text-sm text-gray-500 mb-6">Cadastre-se para acessar os imóveis e leads.</p>
+                <form onsubmit="cadastrarCorretor(event)" class="space-y-4">
+                    <input type="text" id="reg-nome" placeholder="Seu Nome Completo" class="w-full p-4 border rounded-xl outline-none focus:ring-2 focus:ring-green-500" required>
+                    <input type="text" id="reg-whatsapp" placeholder="WhatsApp (DDD + Número)" class="w-full p-4 border rounded-xl outline-none focus:ring-2 focus:ring-green-500" required>
+                    <input type="email" id="reg-email" placeholder="Seu E-mail" class="w-full p-4 border rounded-xl outline-none focus:ring-2 focus:ring-green-500" required>
+                    <input type="password" id="reg-senha" placeholder="Crie uma Senha (mín. 6 dígitos)" class="w-full p-4 border rounded-xl outline-none focus:ring-2 focus:ring-green-500" minlength="6" required>
+                    
+                    <button type="submit" id="btn-registrar" class="w-full bg-green-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-green-700 transition-colors flex justify-center items-center h-16 shadow-lg shadow-green-200 mt-2">
+                        Solicitar Acesso
+                    </button>
+                </form>
+                <button onclick="alternarTelaLogin('login')" class="w-full mt-6 text-gray-500 text-sm hover:text-blue-600 transition-colors flex justify-center items-center gap-1"><i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar para o Login</button>
+            </div>
+
+        </div>
+        <button onclick="window.location.href='/'" class="mt-6 text-gray-500 text-sm hover:text-blue-600 transition-colors flex items-center justify-center gap-1"><i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar para o site público</button>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/supabaseClient.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="js/pwa-handler.js"></script>
+    
+</body>
+</html>

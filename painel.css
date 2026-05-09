@@ -1,0 +1,51 @@
+/* Customizações do Painel Administrativo */
+
+/* Garante que o corpo da página permita scroll se o conteúdo crescer */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Container do Kanban com scroll horizontal suave */
+.coluna-kanban {
+    min-height: 400px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+/* Card do Lead */
+.card-lead {
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-bottom: 12px;
+}
+
+.card-lead:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo para esconder scrollbar lateral mas manter funcional */
+.hide-scroll::-webkit-scrollbar {
+    display: none;
+}
+.hide-scroll {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Ajuste para o Main em dispositivos móveis */
+@media (max-width: 768px) {
+    main {
+        height: auto !important;
+        overflow-y: visible !important;
+    }
+    
+    /* Evita que o menu lateral "esconda" o conteúdo no mobile */
+    aside {
+        flex-shrink: 0;
+    }
+}

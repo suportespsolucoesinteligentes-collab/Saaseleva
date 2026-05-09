@@ -1,0 +1,63 @@
+/* Estilos Globais e Vitrine Pública */
+
+/* Smooth Scroll para navegação suave */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Cards da Vitrine */
+.group:hover img {
+    transform: scale(1.08);
+}
+
+/* Botão Flutuante de WhatsApp (Opcional, se quiser adicionar um fixo) */
+.btn-whatsapp-fixo {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background-color: #22c55e;
+    color: white;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px -5px rgba(34, 197, 94, 0.4);
+    z-index: 100;
+    transition: all 0.3s;
+}
+
+.btn-whatsapp-fixo:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Estilo para as descrições no Modal da Vitrine */
+.whitespace-pre-wrap {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* Melhora a visualização das imagens no mobile */
+@media (max-width: 640px) {
+    .h-64 {
+        height: 50vw;
+    }
+}
+/* Banner de Cookies */
+#cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    box-shadow: 0 -10px 25px rgba(0,0,0,0.1);
+    z-index: 9999;
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#cookie-banner.show {
+    transform: translateY(0);
+}
+

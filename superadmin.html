@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin | Eleva Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen p-6 md:p-12">
+
+    <div class="max-w-5xl mx-auto">
+        <header class="flex justify-between items-center mb-12">
+            <div>
+                <h1 class="text-4xl font-black italic tracking-tighter">ELEVA <span class="text-blue-500">CONTROL</span></h1>
+                <p class="text-gray-400 font-bold uppercase text-[10px] tracking-[0.2em]">Gestão de Clientes SaaS</p>
+            </div>
+            <button onclick="logout()" class="text-red-400 hover:text-red-300 font-bold text-sm">Sair do Sistema</button>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-1 bg-gray-800 p-8 rounded-3xl border border-gray-700 shadow-2xl">
+                <h2 class="text-xl font-bold mb-6 flex items-center gap-2"><i data-lucide="plus-circle" class="text-blue-400"></i> Novo Cliente</h2>
+                <form id="form-tenant" onsubmit="cadastrarImobiliaria(event)" class="space-y-4">
+                    <input type="text" id="ten-nome" placeholder="Nome da Imobiliária" class="w-full p-4 bg-gray-900 border border-gray-700 rounded-2xl outline-none focus:border-blue-500" required>
+                    <input type="text" id="ten-slug" placeholder="URL-slug (ex: presa-forte)" class="w-full p-4 bg-gray-900 border border-gray-700 rounded-2xl outline-none focus:border-blue-500" required>
+                    <input type="email" id="ten-email-dono" placeholder="E-mail do Dono (Login)" class="w-full p-4 bg-gray-900 border border-gray-700 rounded-2xl outline-none focus:border-blue-500" required>
+
+                    <input type="text" id="ten-whats" placeholder="WhatsApp Central" class="w-full p-4 bg-gray-900 border border-gray-700 rounded-2xl outline-none focus:border-blue-500">
+                    <div class="flex items-center gap-4">
+                        <label class="text-sm font-bold">Cor:</label>
+                        <input type="color" id="ten-cor" value="#2563eb" class="h-10 w-20 bg-transparent border-none">
+                    </div>
+                    <button type="submit" id="btn-ten-save" class="w-full bg-blue-600 py-4 rounded-2xl font-black hover:bg-blue-700 transition-all shadow-lg shadow-blue-900/20">ATIVAR CLIENTE</button>
+                </form>
+            </div>
+
+            <div class="lg:col-span-2 bg-gray-800 p-8 rounded-3xl border border-gray-700 shadow-2xl">
+                <h2 class="text-xl font-bold mb-6 flex items-center gap-2"><i data-lucide="users" class="text-green-400"></i> Imobiliárias Ativas</h2>
+                <div id="lista-tenants" class="space-y-4">
+                    <p class="text-gray-500 italic">Buscando clientes...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/supabaseClient.js"></script>
+    <script src="js/superadmin.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
